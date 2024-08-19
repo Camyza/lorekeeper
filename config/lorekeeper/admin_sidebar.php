@@ -194,6 +194,10 @@ return [
                 'name' => 'Items',
                 'url'  => 'admin/data/items',
             ],
+            [
+                'name' => 'Seasons/Weather',
+                'url' => 'admin/weather/seasons'
+            ],
         ],
     ],
     'Raffles'    => [

@@ -29,6 +29,10 @@ class Kernel extends ConsoleKernel {
             ->daily();
         $schedule->command('update-staff-reward-actions')
             ->daily();
+        $schedule->command('cycle-weather')
+            ->hourly();
+        $schedule->command('cycle-season')
+            ->monthly();
     }
 
     /**
