@@ -225,3 +225,6 @@ Route::group(['prefix' => 'comments', 'namespace' => 'Comments'], function () {
     Route::post('/{id}/like/{action}', 'CommentController@like')->name('comments.like');
     Route::get('/liked', 'CommentController@getLikedComments');
 });
+
+// RAFFLE SELF ENTRY - NEWT
+Route::post('/raffles/enter/{id}', 'RaffleController@selfEnter');

@@ -10,7 +10,7 @@
 </div>
 <div class="form-group">
     {!! Form::label('winner_count', 'Number of Winners to Draw') !!}
-    {!! Form::text('winner_count', $raffle->winner_count, ['class' => 'form-control']) !!}
+    {!! Form::text('winner_count', $raffle->winner_count ?? 1, ['class' => 'form-control']) !!}
 </div>
 <div class="form-group">
     {!! Form::label('group_id', 'Raffle Group') !!} {!! add_help('Raffle groups must be created before you can select them here.') !!}
@@ -30,7 +30,52 @@
         {!! Form::label('is_displayed', 'Active (visible to users)', ['class' => 'form-check-label ml-3']) !!}
     </label>
 </div>
+<div class="form-group">
+    <label class="control-label">
+        {!! Form::checkbox('allow_entry', 1, $raffle->allow_entry, ['class' => 'form-check-input mr-2', 'data-toggle' => 'toggle']) !!}
+        {!! Form::label('allow_entry', 'Allow users to enter?', ['class' => 'form-check-label ml-3']) !!} {!! add_help('Allows users to enter themselves into the raffle.') !!}
+    </label>
+</div>
+<div class="form-group">
+    <label class="control-label">
+        {!! Form::checkbox('is_fto', 1, $raffle->is_fto, ['class' => 'form-check-input mr-2', 'data-toggle' => 'toggle']) !!}
+        {!! Form::label('is_fto', 'FTO / Non-Owner Only?', ['class' => 'form-check-label ml-3']) !!} {!! add_help('Only users that are Non-Owners or are FTO can enter if turned on.') !!}
+    </label>
+</div>
+<div class="form-group">
+    <label class="control-label">
+        {!! Form::checkbox('unordered', 1, $raffle->unordered, ['class' => 'form-check-input mr-2', 'data-toggle' => 'toggle']) !!}
+        {!! Form::label('unordered', 'Unordered Results?', ['class' => 'form-check-label ml-3']) !!} {!! add_help('If there are less entrants than winners, the numbers will be random instead of 1 - X.') !!}
+    </label>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            {!! Form::label('end_at', 'End Time (Optional)') !!} {!! add_help('Prompts cannot be submitted to the queue after the ending time.') !!}
+            {!! Form::text('end_at', $raffle->end_at, ['class' => 'form-control datepicker']) !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            {!! Form::label('roll_on_end', 'Roll On End?') !!} {!! add_help('When the end time comes about, do you wish the raffle to roll itself?') !!}
+            {!! Form::checkbox('roll_on_end', 1, $raffle->is_fto, ['class' => 'form-check-input mr-2', 'data-toggle' => 'toggle']) !!}
+        </div>
+    </div>
+</div>
+<div class="container">
+    <h5>Raffle Entry Rewards</h5>
+    <p>If you want users to receive a reward for entering, add it here. This only applies to users with an account, who are entered by an admin or who self entered.
+        <br>Users entered as an alias are not eligible to receive rewards at this time.
+    </p>
+    @include('widgets._loot_select', ['loots' => $raffle->rewards, 'showLootTables' => false, 'showRaffles' => false])
+</div>
 <div class="text-right">
     {!! Form::submit('Confirm', ['class' => 'btn btn-primary']) !!}
 </div>
 {!! Form::close() !!}
+
+@include('widgets._loot_select_row', ['items' => $items, 'currencies' => $currencies, 'showLootTables' => false, 'showRaffles' => false])
+
+@include('js._modal_loot_js', ['showLootTables' => false, 'showRaffles' => false])
+
+@include('widgets._datetimepicker_js')
