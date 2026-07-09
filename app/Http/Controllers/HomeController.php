@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Gallery\GallerySubmission;
 use App\Models\SitePage;
+use App\Models\User\UserIp;
 use App\Services\LinkService;
 use App\Services\UserService;
 use Illuminate\Http\Request;
@@ -158,6 +159,28 @@ class HomeController extends Controller {
 
         // Step 1: display a login birthday
         return view('auth.blocked');
+    }
+
+    /**
+     * Shows the IP banned page.
+     *
+     * @return \Illuminate\Contracts\Support\Renderable
+     */
+    public function getIpBlocked(Request $request) {
+        // if the ip has never been logged
+        if (!UserIp::where('ip', $request->ip())->exists()) {
+            return redirect()->to('/');
+        }
+
+        // If the user is logged in
+        if (Auth::check() && !Auth::user()->is_banned) {
+            return redirect()->to('/');
+        }
+
+        // Step 1: display a login birthday
+        return view('auth.ip_blocked', [
+            'ip' => $request->ip(),
+        ]);
     }
 
     private function checkProvider($provider, $user) {

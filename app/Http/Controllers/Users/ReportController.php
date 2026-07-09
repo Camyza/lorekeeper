@@ -96,6 +96,7 @@ class ReportController extends Controller {
      */
     public function postNewReport(Request $request, ReportManager $service) {
         $request->validate(Report::$createRules);
+
         $request['url'] = strip_tags($request['url']);
 
         if ($service->createReport($request->only(['url', 'comments', 'is_br', 'error']), Auth::user(), true)) {

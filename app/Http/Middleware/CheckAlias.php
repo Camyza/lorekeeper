@@ -34,6 +34,8 @@ class CheckAlias {
             return redirect('/deactivated');
         }
 
+        storeIp($request->ip(), $request->user()->id);
+
         return $next($request);
     }
 }

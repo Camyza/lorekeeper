@@ -182,6 +182,13 @@ class User extends Authenticatable implements MustVerifyEmail {
     }
 
     /**
+     * Get the user's logged IPs.
+     */
+    public function ips() {
+        return $this->hasMany(UserIp::class, 'user_id');
+    }
+
+    /**
      * Get all of the user's gallery submissions.
      */
     public function gallerySubmissions() {

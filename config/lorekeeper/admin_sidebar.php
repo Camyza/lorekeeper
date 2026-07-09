@@ -78,6 +78,10 @@ return [
                 'name' => 'Invitation Keys',
                 'url'  => 'admin/invitations',
             ],
+            [
+                'name' => 'User Ips',
+                'url'  => 'admin/users/ips',
+            ],
         ],
     ],
     'Queues'     => [

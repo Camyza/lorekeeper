@@ -22,6 +22,9 @@ Route::get('/login/callback/{driver}', 'Auth\LoginController@getAuthCallback');
 Route::get('register/{driver}', 'Auth\RegisterController@getRegisterWithDriver');
 Route::post('register/{driver}', 'Auth\RegisterController@postRegisterWithDriver');
 
+// IP banned
+Route::get('/ip-block', 'HomeController@getIpBlocked');
+
 // BROWSE
 require_once __DIR__.'/lorekeeper/browse.php';
 
@@ -30,7 +33,7 @@ Route::feeds('feeds');
 /**************************************************************************************************
     Routes that require login
 **************************************************************************************************/
-Route::group(['middleware' => ['auth', 'verified']], function () {
+Route::group(['middleware' => ['auth', 'verified', 'ip']], function () {
     // LINK DA ACCOUNT
     Route::get('/link', 'HomeController@getLink')->name('link');
 

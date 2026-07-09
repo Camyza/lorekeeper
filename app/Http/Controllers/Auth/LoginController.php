@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User\User;
 use App\Models\User\UserAlias;
 use App\Services\LinkService;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -71,5 +72,9 @@ class LoginController extends Controller {
         Auth::login($user->user, true);
 
         return redirect($this->redirectTo);
+    }
+
+    protected function authenticated(Request $request) {
+        storeIp($request->ip(), Auth::user()->id);
     }
 }
