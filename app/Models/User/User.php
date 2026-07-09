@@ -13,6 +13,7 @@ use App\Models\Gallery\GalleryFavorite;
 use App\Models\Gallery\GallerySubmission;
 use App\Models\Item\Item;
 use App\Models\Item\ItemLog;
+use App\Models\Mail\ModMail;
 use App\Models\Notification;
 use App\Models\Rank\Rank;
 use App\Models\Shop\ShopLog;
@@ -469,6 +470,17 @@ class User extends Authenticatable implements MustVerifyEmail {
             return false;
         } else {
             return true;
+        }
+    }
+
+    /**
+     * Check if user has any unseen mod mail.
+     */
+    public function gethasUnseenMailAttribute() {
+        if (ModMail::where('user_id', $this->id)->where('seen', 0)->exists()) {
+            return true;
+        } else {
+            return false;
         }
     }
     /**********************************************************************************************
