@@ -150,7 +150,28 @@
             {!! Form::textarea('staff_comments', $submission->staffComments, ['class' => 'form-control wysiwyg']) !!}
         </div>
 
-        <div class="text-right">
+		<div class="card mb-3">
+            <div class="card-header h2">
+                Dice Roller
+			</div>
+            <div class="card-body">
+                <p>Set the dice number of faces on a die (or dice if more) and the amount of dice you wish to roll for this submission.</p>
+                    
+                <p>The results will be visible to staff and the player upon approval.  They also cannot be changed unless one goes into the database.</p>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            {!! Form::label('dice_type', 'Number of Faces (e.g., 20 for a d20)') !!}
+                            {!! Form::number('dice_type', 6, $submission->diceType, ['class' => 'form-control', 'min' => 2]) !!}
+                        </div>
+                        <div class="col-md-6 form-group">
+                            {!! Form::label('number_of_dice', 'Number of Dice') !!}
+                            {!! Form::number('number_of_dice', 1,  $submission->numberOfDice,  ['class' => 'form-control', 'min' => 1]) !!}
+                        </div>
+					</div>
+			</div>
+        </div>
+		
+		<div class="text-right">
             <a href="#" class="btn btn-danger mr-2" id="rejectionButton">Reject</a>
             <a href="#" class="btn btn-secondary mr-2" id="cancelButton">Cancel</a>
             <a href="#" class="btn btn-success" id="approvalButton">Approve</a>

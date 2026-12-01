@@ -16,7 +16,8 @@ class Submission extends Model {
     protected $fillable = [
         'prompt_id', 'user_id', 'staff_id', 'url',
         'comments', 'staff_comments', 'parsed_staff_comments',
-        'status', 'data',
+        'status', 'data', 
+		'dice_type', 'number_of_dice', 'roll_results', 'rolled_results_total'
     ];
 
     /**
@@ -48,6 +49,10 @@ class Submission extends Model {
      */
     public static $updateRules = [
         'url' => 'nullable|url',
+        'dice_type' => 'nullable|integer',
+        'number_of_dice' => 'nullable|integer',
+        'roll_results' => 'nullable|integer',
+        'rolled_results_total' => 'nullable|integer',
     ];
 
     /**********************************************************************************************

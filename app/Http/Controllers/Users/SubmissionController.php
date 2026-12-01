@@ -66,9 +66,12 @@ class SubmissionController extends Controller {
         if (!$submission) {
             abort(404);
         }
+        $rolled_results = $submission->roll_results ?? '';
 
         return view('home.submission', [
             'submission' => $submission,
+            'rolled_results'   => $rolled_results,
+            'rolled_results_total' => $submission->rolled_results_total ?? '',
             'user'       => $submission->user,
             'categories' => ItemCategory::orderBy('sort', 'DESC')->get(),
             'inventory'  => $inventory,

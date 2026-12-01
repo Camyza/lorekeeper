@@ -63,10 +63,13 @@ class SubmissionController extends Controller {
         if (!$submission) {
             abort(404);
         }
+        $rolled_results = $submission->roll_results ?? '';
 
         return view('admin.submissions.submission', [
             'submission'       => $submission,
             'inventory'        => $inventory,
+            'rolled_results'   => $rolled_results,
+            'rolled_results_total' => $submission->rolled_results_total ?? '',
             'rewardsData'      => isset($submission->data['rewards']) ? parseAssetData($submission->data['rewards']) : null,
             'itemsrow'         => Item::all()->keyBy('id'),
             'page'             => 'submission',
@@ -152,7 +155,7 @@ class SubmissionController extends Controller {
      * @return \Illuminate\Http\RedirectResponse
      */
     public function postSubmission(Request $request, SubmissionManager $service, $id, $action) {
-        $data = $request->only(['slug',  'character_rewardable_quantity', 'character_rewardable_id',  'character_rewardable_type', 'character_currency_id', 'rewardable_type', 'rewardable_id', 'quantity', 'staff_comments']);
+        $data = $request->only(['slug',  'character_rewardable_quantity', 'character_rewardable_id',  'character_rewardable_type', 'character_currency_id', 'rewardable_type', 'rewardable_id', 'quantity', 'staff_comments', 'dice_type', 'number_of_dice', 'rolled_results', 'rolled_results_total']);
         if ($action == 'reject' && $service->rejectSubmission($request->only(['staff_comments']) + ['id' => $id], Auth::user())) {
             flash('Submission rejected successfully.')->success();
         } elseif ($action == 'cancel' && $service->cancelSubmission($request->only(['staff_comments']) + ['id' => $id], Auth::user())) {
