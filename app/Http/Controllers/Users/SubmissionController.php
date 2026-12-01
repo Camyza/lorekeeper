@@ -69,14 +69,14 @@ class SubmissionController extends Controller {
         $rolled_results = $submission->roll_results ?? '';
 
         return view('home.submission', [
-            'submission' => $submission,
-            'rolled_results'   => $rolled_results,
+            'submission'           => $submission,
+            'rolled_results'       => $rolled_results,
             'rolled_results_total' => $submission->rolled_results_total ?? '',
-            'user'       => $submission->user,
-            'categories' => ItemCategory::orderBy('sort', 'DESC')->get(),
-            'inventory'  => $inventory,
-            'itemsrow'   => Item::all()->keyBy('id'),
-            'isClaim'    => false,
+            'user'                 => $submission->user,
+            'categories'           => ItemCategory::orderBy('sort', 'DESC')->get(),
+            'inventory'            => $inventory,
+            'itemsrow'             => Item::all()->keyBy('id'),
+            'isClaim'              => false,
         ]);
     }
 

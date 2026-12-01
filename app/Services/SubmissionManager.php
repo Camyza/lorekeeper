@@ -152,14 +152,14 @@ class SubmissionManager extends Service {
 
             // Modify submission
             $submission->update([
-                'url'           => $data['url'] ?? null,
+                'url'                   => $data['url'] ?? null,
                 'dice_type'             => $data['dice_type'] ?? null,
                 'number_of_dice'        => $data['number_of_dice'] ?? null,
                 'roll_results'          => $data['roll_results'] ?? null,
                 'rolled_results_total'  => $data['rolled_results_total'] ?? null,
-                'updated_at'    => Carbon::now(),
-                'comments'      => $data['comments'],
-                'data'          => json_encode([
+                'updated_at'            => Carbon::now(),
+                'comments'              => $data['comments'],
+                'data'                  => json_encode([
                     'user'          => Arr::only(getDataReadyAssets($userAssets), ['user_items', 'currencies']),
                     'rewards'       => getDataReadyAssets($promptRewards),
                 ]), // list of rewards and addons
@@ -475,8 +475,8 @@ class SubmissionManager extends Service {
             }
 
             // check if both dice type and number of dice were provided, if not it will count as null and won't roll
-			// rolls and total start out with nothing
-			// uses random to randomize the dice rolled
+            // rolls and total start out with nothing
+            // uses random to randomize the dice rolled
             if (isset($data['dice_type']) && $data['number_of_dice']) {
                 $rolls = [];
                 $total = 0;
@@ -504,13 +504,13 @@ class SubmissionManager extends Service {
                 'dice_type'             => $data['dice_type'] ?? null,
                 'number_of_dice'        => $data['number_of_dice'] ?? null,
                 'roll_results'          => $data['roll_results'] ?? null,
-                'rolled_results_total' => $data['rolled_results_total'] ?? null,
+                'rolled_results_total'  => $data['rolled_results_total'] ?? null,
                 'staff_id'              => $user->id,
                 'status'                => 'Approved',
                 'data'                  => json_encode([
                     'user'    => $addonData,
                     'rewards' => getDataReadyAssets($rewards),
-                    ''
+                    '',
                 ]), // list of rewards
             ]);
 
