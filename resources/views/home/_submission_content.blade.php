@@ -75,30 +75,30 @@
             <i class="fas fa-dice"></i> Dice Roll Results
         </div>
         <div class="card-body">
-			<div class="table-responsive table-bordered">
-				<table class="table" style="margin-bottom: 0rem;">
-					<thead class="thead-dark">
-						<tr>
-							<th scope="col">Dice Rolled <small>(number of dice + faces)</small></th>
-							<th scope="col">Individual Rolls <small>(roll set results)</small></th>
-							<th scope="col">Total <small>(rolled set total)</small></th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-						  <td>{{ $submission->number_of_dice }}d{{ $submission->dice_type }}</td>
-                          <td>{{ $submission->roll_results }}</td>
-						  <td>{{ $submission->rolled_results_total }}</td>
-						</tr>
+            <div class="table-responsive table-bordered">
+                <table class="table" style="margin-bottom: 0rem;">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col">Dice Rolled <small>(number of dice + faces)</small></th>
+                            <th scope="col">Individual Rolls <small>(roll set results)</small></th>
+                            <th scope="col">Total <small>(rolled set total)</small></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ $submission->number_of_dice }}d{{ $submission->dice_type }}</td>
+                            <td>{{ $submission->roll_results }}</td>
+                            <td>{{ $submission->rolled_results_total }}</td>
+                        </tr>
                     </tbody>
-				</table>
-			</div>
+                </table>
+            </div>
 
             <br>
-            
-			<div class="alert alert-warning" role="alert">
-				<p>These rolls are not possible to edit on site.  They are, however, saved into the database so you may check back here at any time.</p>
-			</div>
+
+            <div class="alert alert-warning" role="alert">
+                <p>These rolls are not possible to edit on site. They are, however, saved into the database so you may check back here at any time.</p>
+            </div>
         </div>
     </div>
 @endif
