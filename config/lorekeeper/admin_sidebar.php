@@ -196,7 +196,7 @@ return [
             ],
             [
                 'name' => 'Seasons/Weather',
-                'url' => 'admin/weather/seasons'
+                'url'  => 'admin/weather/seasons',
             ],
         ],
     ],
