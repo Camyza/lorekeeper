@@ -33,7 +33,7 @@ class Character extends Model {
         'sale_value', 'transferrable_at', 'is_visible',
         'is_gift_art_allowed', 'is_gift_writing_allowed', 'is_trading', 'sort',
         'is_myo_slot', 'name', 'trade_id', 'owner_url',
-        'is_myo_slot', 'name', 'trade_id', 'owner_url', 'folder_id'
+        'is_myo_slot', 'name', 'trade_id', 'owner_url', 'folder_id',
     ];
 
     /**
@@ -197,8 +197,7 @@ class Character extends Model {
     /**
      * Gets which folder the character currently resides in.
      */
-    public function folder()
-    {
+    public function folder() {
         return $this->belongsTo('App\Models\Character\CharacterFolder', 'folder_id');
     }
 
