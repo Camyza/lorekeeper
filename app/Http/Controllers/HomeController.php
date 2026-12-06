@@ -2,25 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Auth;
-use DB;
-use Config;
-use Carbon\Carbon;
-use Settings;
-
 use App\Models\Character\Character;
 use App\Models\Gallery\GallerySubmission;
 use App\Models\SitePage;
 use App\Services\LinkService;
-use App\Services\DeviantArtService;
 use App\Services\UserService;
+use Auth;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Laravel\Socialite\Facades\Socialite;
+use Settings;
 
 class HomeController extends Controller {
-
     /*
     |--------------------------------------------------------------------------
     | Home Controller
@@ -36,10 +31,11 @@ class HomeController extends Controller {
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function getIndex() {
-        if(Settings::get('featured_character')) {
+        if (Settings::get('featured_character')) {
             $character = Character::find(Settings::get('featured_character'));
+        } else {
+            $character = null;
         }
-        else $character = null;
 
         if (config('lorekeeper.extensions.show_all_recent_submissions.enable')) {
             $query = GallerySubmission::visible(Auth::user() ?? null)->accepted()->orderBy('created_at', 'DESC');
@@ -51,7 +47,7 @@ class HomeController extends Controller {
         return view('welcome', [
             'about'               => SitePage::where('key', 'about')->first(),
             'gallerySubmissions'  => $gallerySubmissions,
-            'featured' => $character,
+            'featured'            => $character,
         ]);
     }
 
