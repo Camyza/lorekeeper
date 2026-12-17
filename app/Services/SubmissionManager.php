@@ -73,6 +73,7 @@ class SubmissionManager extends Service {
                 'status'    => $isDraft ? 'Draft' : 'Pending',
                 'comments'  => $data['comments'],
                 'data'      => null,
+                'embed_url' => $data['embed_url'] ?? null,
             ] + ($isClaim ? [] : [
                 'prompt_id' => $prompt->id,
             ]));
@@ -155,6 +156,7 @@ class SubmissionManager extends Service {
                 'url'           => $data['url'] ?? null,
                 'updated_at'    => Carbon::now(),
                 'comments'      => $data['comments'],
+                'embed_url'     => $data['embed_url'] ?? null,
                 'data'          => json_encode([
                     'user'          => Arr::only(getDataReadyAssets($userAssets), ['user_items', 'currencies']),
                     'rewards'       => getDataReadyAssets($promptRewards),

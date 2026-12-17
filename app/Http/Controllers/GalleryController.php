@@ -44,12 +44,14 @@ class GalleryController extends Controller {
             ->with(['children' => function ($q) {
                 $q->visible();
             }])->withCount('submissions', 'children');
+        $embed_url = GallerySubmission::where('embed_url');
 
         return view('galleries.index', [
             'galleries'       => $galleries->paginate(10),
             'galleryPage'     => false,
             'sideGallery'     => null,
             'submissionsOpen' => Settings::get('gallery_submissions_open'),
+            'embed_url'       => $embed_url,
         ]);
     }
 
@@ -103,6 +105,8 @@ class GalleryController extends Controller {
             $query->orderBy('created_at', 'DESC');
         }
 
+        $embed_url = GallerySubmission::get('embed_url');
+
         return view('galleries.gallery', [
             'gallery'          => $gallery,
             'submissions'      => $query->with('collaborators', 'participants')->withDisplayData(Auth::user() ?? null)->paginate(20)->appends($request->query()),
@@ -110,6 +114,7 @@ class GalleryController extends Controller {
             'childSubmissions' => $gallery->childSubmissions()->with('gallery', 'collaborators', 'participants')->withDisplayData(Auth::user() ?? null)->paginate(20)->appends($request->query()),
             'galleryPage'      => true,
             'sideGallery'      => $gallery,
+            'embed_url'        => $embed_url,
         ]);
     }
 
@@ -292,6 +297,7 @@ class GalleryController extends Controller {
             ->get()
             ->pluck('fullName', 'slug')
             ->toArray();
+        $embed_url = GallerySubmission::get('embed_url');
 
         return view('galleries.create_edit_submission', [
             'closed' => $closed,
@@ -304,6 +310,7 @@ class GalleryController extends Controller {
             'galleryPage' => true,
             'sideGallery' => $gallery,
             'characters'  => $characters,
+            'embed_url'           => $embed_url,
         ]));
     }
 
@@ -333,6 +340,7 @@ class GalleryController extends Controller {
             ->get()
             ->pluck('fullName', 'slug')
             ->toArray();
+        $embed_url = GallerySubmission::get('embed_url');
 
         // Show inactive prompts in the event of being edited by an admin after acceptance
         $prompts = Auth::user()->hasPower('manage_submissions') && $submission->status == 'Pending' ? Prompt::query() : Prompt::active();
@@ -348,6 +356,7 @@ class GalleryController extends Controller {
             'galleryPage'    => true,
             'sideGallery'    => $submission->gallery,
             'characters'     => $characters,
+            'embed_url'           => $embed_url,
         ]);
     }
 
@@ -391,7 +400,7 @@ class GalleryController extends Controller {
      */
     public function postCreateEditGallerySubmission(Request $request, GalleryManager $service, $id = null) {
         $id ? $request->validate(GallerySubmission::$updateRules) : $request->validate(GallerySubmission::$createRules);
-        $data = $request->only(['image', 'text', 'title', 'description', 'slug', 'collaborator_id', 'collaborator_data', 'participant_id', 'participant_type', 'gallery_id', 'alert_user', 'prompt_id', 'content_warning']);
+        $data = $request->only(['image', 'text', 'title', 'description', 'slug', 'collaborator_id', 'collaborator_data', 'participant_id', 'participant_type', 'gallery_id', 'alert_user', 'prompt_id', 'content_warning', 'embed_url']);
 
         if (!$id && Settings::get('gallery_submissions_reward_currency')) {
             $currencyFormData = $request->only(collect(config('lorekeeper.group_currency_form'))->keys()->toArray());

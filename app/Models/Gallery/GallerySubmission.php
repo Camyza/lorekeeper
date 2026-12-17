@@ -26,6 +26,7 @@ class GallerySubmission extends Model {
         'prompt_id', 'data', 'is_visible', 'status',
         'vote_data', 'staff_id', 'is_valued',
         'staff_comments', 'parsed_staff_comments',
+        'embed_url',
     ];
 
     /**
@@ -61,6 +62,7 @@ class GallerySubmission extends Model {
         'image'       => 'required_without:text|mimes:png,jpeg,jpg,gif,webp|max:3000',
         'text'        => 'required_without:image',
         'description' => 'nullable',
+        'embed_url'   => 'url|nullable',
     ];
 
     /**
@@ -72,6 +74,7 @@ class GallerySubmission extends Model {
         'title'       => 'required|between:3,200',
         'description' => 'nullable',
         'image'       => 'mimes:png,jpeg,jpg,gif,webp|max:3000',
+        'embed_url'   => 'url|nullable',
     ];
 
     /**********************************************************************************************

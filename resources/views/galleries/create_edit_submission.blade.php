@@ -61,6 +61,12 @@
         </div>
 
         <div class="form-group">
+            {!! Form::label('embed_url', 'Embed Video URL (Optional)') !!}
+            {!! add_help('Enter the raw link of your video without the html.') !!}
+            {!! Form::text('embed_url', isset($submission->embed_url) ? $submission->embed_url : old('embed_url') ?? Request::get('embed_url'), ['class' => 'form-control', 'required']) !!}
+        </div>
+
+        <div class="form-group">
             {!! Form::label('Text') !!}
             {!! Form::textarea('text', $submission->text ?? old('text'), ['class' => 'form-control wysiwyg']) !!}
         </div>

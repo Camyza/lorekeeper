@@ -50,6 +50,14 @@
         @endif
     </div>
 </div>
+@if ($submission->embed_url) 
+    <div class="card mb-3">
+        <div class="card-header h2">Embeded Video</div>
+        <div class="card-body">
+            <x-embed url="{{ $submission->embed_url }}" />
+        </div>
+    </div>
+@endif
 
 <div class="card mb-3">
     <div class="card-header h2">Comments</div>

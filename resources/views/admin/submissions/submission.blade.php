@@ -54,6 +54,14 @@
                 <div class="col-md-10 col-8">{!! format_date($submission->created_at) !!} ({{ $submission->created_at->diffForHumans() }})</div>
             </div>
         </div>
+        @if ($submission->embed_url) 
+            <div class="card mb-3">
+                <div class="card-header h2">Embeded Video</div>
+                <div class="card-body">
+                    <x-embed url="{{ $submission->embed_url }}" />
+                </div>
+            </div>
+        @endif
         <h2>Comments</h2>
         <div class="card mb-3">
             <div class="card-body">{!! nl2br(htmlentities($submission->comments)) !!}</div>

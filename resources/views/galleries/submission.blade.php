@@ -54,12 +54,20 @@
         <div class="card mx-md-4 mb-4">
             <div class="card-body">
     @endif
-    @if (isset($submission->hash) && $submission->hash)
+    @if (isset($submission->hash) && $submission->hash && !$submission->embed_url)
         <div class="text-center mb-4">
             <a href="{{ $submission->imageUrl }}" data-lightbox="entry" data-title="{{ $submission->displayTitle }}">
                 <img src="{{ $submission->imageUrl }}" class="image" style="max-width:100%; {{ isset($submission->parsed_text) && $submission->parsed_text ? 'max-height:50vh;' : 'max-height:70vh;' }} border-radius:.5em;" data-toggle="tooltip"
                     title="Click to view larger size" alt="{{ $submission->displayTitle }}" />
             </a>
+        </div>
+    @endif
+    @if (isset($submission->embed_url)) 
+        <div class="card mb-3">
+            <div class="card-header h2">Embeded Video</div>
+            <div class="card-body">
+                <x-embed url="{{ $submission->embed_url }}" />
+            </div>
         </div>
     @endif
     @if (isset($submission->parsed_text) && $submission->parsed_text)

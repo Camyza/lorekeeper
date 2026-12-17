@@ -100,6 +100,7 @@ class GalleryManager extends Service {
                 'status'     => 'Pending',
                 'title'      => $data['title'],
                 'is_visible' => 1,
+                'embed_url'  => $data['embed_url'] ?? null,
             ]);
 
             $data = $this->populateData($data);

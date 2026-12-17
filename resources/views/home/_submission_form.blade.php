@@ -35,6 +35,16 @@
 </div>
 
 <div class="form-group">
+    {!! Form::label('embed_url', $isClaim ? 'URL (Optional)' : 'Embed Video URL (Optional)') !!}
+    @if ($isClaim)
+        {!! add_help('Enter a URL relevant to your claim (for example, a comment proving you may make this claim).') !!}
+    @else
+        {!! add_help('Enter the raw link of your video without the html.') !!}
+    @endif
+    {!! Form::text('embed_url', isset($submission->embed_url) ? $submission->embed_url : old('embed_url') ?? Request::get('embed_url'), ['class' => 'form-control', 'required']) !!}
+</div>
+
+<div class="form-group">
     {!! Form::label('comments', 'Comments (Optional)') !!} {!! add_help('Enter a comment for your ' . ($isClaim ? 'claim' : 'submission') . ' (no HTML). This will be viewed by the mods when reviewing your ' . ($isClaim ? 'claim' : 'submission') . '.') !!}
     {!! Form::textarea('comments', isset($submission->comments) ? $submission->comments : old('comments') ?? Request::get('comments'), ['class' => 'form-control']) !!}
 </div>
