@@ -7,6 +7,12 @@
         "laravel"
     ],
     "license": "MIT",
+    "repositories": {
+        "laravel-embed": {
+            "type": "vcs",
+            "url": "https://github.com/Camyza/laravel-embed"
+        }
+    }
     "require": {
         "php": "^8.1",
         "bacon/bacon-qr-code": "^3.0",
@@ -102,11 +108,5 @@
         "lint": [
             "./vendor/bin/pint"
         ]
-    },
-    "repositories": {
-        "local-embed": {
-            "type": "path",
-            "url": "C:/Users/fires/Documents/Sites/laravel-embed"
-        }
     }
 }
