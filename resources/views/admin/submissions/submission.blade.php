@@ -54,7 +54,7 @@
                 <div class="col-md-10 col-8">{!! format_date($submission->created_at) !!} ({{ $submission->created_at->diffForHumans() }})</div>
             </div>
         </div>
-        @if ($submission->embed_url) 
+        @if ($submission->embed_url)
             <div class="card mb-3">
                 <div class="card-header h2">Embeded Video</div>
                 <div class="card-body">

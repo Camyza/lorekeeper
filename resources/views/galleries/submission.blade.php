@@ -62,7 +62,7 @@
             </a>
         </div>
     @endif
-    @if (isset($submission->embed_url)) 
+    @if (isset($submission->embed_url))
         <div class="card mb-3">
             <div class="card-header h2">Embeded Video</div>
             <div class="card-body">
