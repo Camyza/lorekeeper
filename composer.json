@@ -12,7 +12,7 @@
             "type": "vcs",
             "url": "https://github.com/Camyza/laravel-embed"
         }
-    }
+    },
     "require": {
         "php": "^8.1",
         "bacon/bacon-qr-code": "^3.0",
