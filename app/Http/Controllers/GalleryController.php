@@ -302,14 +302,14 @@ class GalleryController extends Controller {
         return view('galleries.create_edit_submission', [
             'closed' => $closed,
         ] + ($closed ? [] : [
-            'gallery'     => $gallery,
-            'submission'  => new GallerySubmission,
-            'prompts'     => Prompt::active()->sortAlphabetical()->pluck('name', 'id')->toArray(),
-            'users'       => User::visible()->orderBy('name')->pluck('name', 'id')->toArray(),
-            'currency'    => Currency::find(Settings::get('group_currency')),
-            'galleryPage' => true,
-            'sideGallery' => $gallery,
-            'characters'  => $characters,
+            'gallery'             => $gallery,
+            'submission'          => new GallerySubmission,
+            'prompts'             => Prompt::active()->sortAlphabetical()->pluck('name', 'id')->toArray(),
+            'users'               => User::visible()->orderBy('name')->pluck('name', 'id')->toArray(),
+            'currency'            => Currency::find(Settings::get('group_currency')),
+            'galleryPage'         => true,
+            'sideGallery'         => $gallery,
+            'characters'          => $characters,
             'embed_url'           => $embed_url,
         ]));
     }
@@ -346,16 +346,16 @@ class GalleryController extends Controller {
         $prompts = Auth::user()->hasPower('manage_submissions') && $submission->status == 'Pending' ? Prompt::query() : Prompt::active();
 
         return view('galleries.create_edit_submission', [
-            'closed'         => false,
-            'gallery'        => $submission->gallery,
-            'galleryOptions' => Gallery::orderBy('name')->pluck('name', 'id')->toArray(),
-            'prompts'        => $prompts->sortAlphabetical()->pluck('name', 'id')->toArray(),
-            'submission'     => $submission,
-            'users'          => User::visible()->orderBy('name')->pluck('name', 'id')->toArray(),
-            'currency'       => Currency::find(Settings::get('group_currency')),
-            'galleryPage'    => true,
-            'sideGallery'    => $submission->gallery,
-            'characters'     => $characters,
+            'closed'              => false,
+            'gallery'             => $submission->gallery,
+            'galleryOptions'      => Gallery::orderBy('name')->pluck('name', 'id')->toArray(),
+            'prompts'             => $prompts->sortAlphabetical()->pluck('name', 'id')->toArray(),
+            'submission'          => $submission,
+            'users'               => User::visible()->orderBy('name')->pluck('name', 'id')->toArray(),
+            'currency'            => Currency::find(Settings::get('group_currency')),
+            'galleryPage'         => true,
+            'sideGallery'         => $submission->gallery,
+            'characters'          => $characters,
             'embed_url'           => $embed_url,
         ]);
     }

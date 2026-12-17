@@ -16,7 +16,7 @@ class Submission extends Model {
     protected $fillable = [
         'prompt_id', 'user_id', 'staff_id', 'url',
         'comments', 'staff_comments', 'parsed_staff_comments',
-        'status', 'data', 
+        'status', 'data',
         'embed_url',
     ];
 
@@ -39,7 +39,7 @@ class Submission extends Model {
      * @var array
      */
     public static $createRules = [
-        'url' => 'nullable|url|max:200',
+        'url'       => 'nullable|url|max:200',
         'embed_url' => 'nullable|url',
     ];
 
@@ -49,7 +49,7 @@ class Submission extends Model {
      * @var array
      */
     public static $updateRules = [
-        'url' => 'nullable|url|max:200',
+        'url'       => 'nullable|url|max:200',
         'embed_url' => 'nullable|url',
     ];
 
