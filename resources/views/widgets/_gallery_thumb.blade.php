@@ -3,7 +3,7 @@
 @elseif(isset($submission->embed_url))
     <div class="mx-auto text-center">
         <span class="badge-primary px-2 py-1" style="border-radius:0 0 .5em 0; position:absolute; z-index:5;">Embed</span>
-        <img class="img-thumbnail" src="{{ $submission->thumbnailUrl }}" alt="Submission thumbnail" />  
+        <img class="img-thumbnail" src="{{ $submission->thumbnailUrl }}" alt="Submission thumbnail" />
     </div>
 @elseif(isset($submission->hash))
     <img class="img-thumbnail" src="{{ $submission->thumbnailUrl }}" alt="Submission thumbnail" />
